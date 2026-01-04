@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Start werkformulier</title>
+  <style>
+:root {
+      --brand: #0b7f7a;
+      --brand-dark: #075b58;
+      --bg: #f6f7f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #556070;
+      --border: #e5e7eb;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+      color: #fff;
+    }
+    .topbar .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 62px;
+      height: 38px;
+      object-fit: contain;
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .titleblock h1 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .titleblock p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: .95;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    legend {
+      padding: 0 8px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cfd6de;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #fff;
+    }
+    input[readonly] {
+      background: #f8fafc;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .row .label {
+      min-width: 220px;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .chips label {
+      margin: 0;
+      padding: 10px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+    .chips input { transform: scale(1.15); }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn.primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn.primary:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: #eef2f7;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .error { color: #b00020; font-weight: 600; }
+    .ok { color: #0a7a2f; font-weight: 600; }
+    .hidden { display:none; }
+
+    .previewWrap {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .previewHead {
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f3f6f9;
+      border-bottom: 1px solid var(--border);
+    }
+    iframe#pdfPreview {
+      width: 100%;
+      height: min(72vh, 860px);
+      border: 0;
+      background: #fff;
+    }
+    .smallcaps {
+      font-size: 12px;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+/* extra styles from v4 for signature + notes */
+.note { font-size: 14px; color:#333; line-height:1.35; }
+.divider { height:1px; background: var(--border); margin: 14px 0; }
+.sigbox { border:1px dashed #999; border-radius: 12px; padding: 10px; background:#fafafa; }
+.sig-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.small { font-size: 13px; }
+
+
+/* Required field markers + validation */
+.req-star{ color:#c40000; font-weight:700; margin-left:4px; }
+.invalid{ border-color:#c40000 !important; box-shadow:0 0 0 3px rgba(196,0,0,.15) !important; }
+.group-invalid{ outline:3px solid rgba(196,0,0,.15); border-radius:12px; padding:6px; }
+#msg.error{ color:#c40000; }
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <img class="logo" src="logo.jpg" alt="Capelse Streekbouw / CS Bouw" />
+      <div>
+        <div class="smallcaps">Capelse Streekbouw</div>
+        <div style="font-weight:800; font-size:18px; line-height:1.1;">Start werkformulier</div>
+        <div class="muted" style="color: rgba(255,255,255,.9);">In te vullen door werknemer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+<div id="formCard" class="card">
+      <p class="note">
+        Vul hieronder alleen het deel <strong>“In te vullen door werknemer”</strong> in. 
+        De velden onder <strong>“In te vullen door uitvoerder”</strong> blijven in de PDF <strong>invulbaar</strong>.
+      </p>
+
+      <form id="form">
+        <fieldset>
+          <legend>Bedrijfsgegevens</legend>
+          <label>
+            Naam onderaannemer
+            <input name="naamOnderaannemer" type="text" required />
+          </label>
+
+          <div class="row">
+            <strong>1e verantwoordelijke</strong>
+            <label><input type="radio" name="eersteVerantwoordelijke" value="Nee" required> Nee</label>
+            <label><input type="radio" name="eersteVerantwoordelijke" value="Ja" required> Ja</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Persoonsgegevens</legend>
+
+          <div class="grid2">
+            <label>Voornaam
+              <input name="voornaam" type="text" required />
+            </label>
+            <label>Achternaam
+              <input name="achternaam" type="text" required />
+            </label>
+          </div>
+
+          <label>Geboortedatum
+            <input name="geboortedatum" type="date" required />
+          </label>
+
+          <div class="row">
+            <strong>Identificatie middels</strong>
+            <label><input type="radio" name="idMiddel" value="Paspoort" required> Paspoort</label>
+            <label><input type="radio" name="idMiddel" value="ID kaart" required> Identiteitskaart</label>
+            <label><input type="radio" name="idMiddel" value="Rijbewijs" required> Rijbewijs</label>
+          </div>
+
+          <div class="grid2">
+            <label>Nr
+              <input name="idNummer" type="text" required />
+            </label>
+            <label>Geldig tot
+              <input name="idGeldigTot" type="date" />
+            </label>
+          </div>
+
+          <div class="row">
+            <strong>Arbeidsverhouding</strong>
+            <label><input type="radio" name="arbeidsverhouding" value="Loondienst" required> Loondienst</label>
+            <label><input type="radio" name="arbeidsverhouding" value="ZZP" required> ZZP</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Veiligheid: opleiding en training</legend>
+
+          <div class="checks">
+            <label><input type="checkbox" name="vcaBasis"> VCA basis</label>
+            <label><input type="checkbox" name="vcaVol"> VCA Vol</label>
+            <label><input type="checkbox" name="bhv"> BHV</label>
+            <label><input type="checkbox" name="ehbo"> EHBO</label>
+            <label><input type="checkbox" name="hoogwerker"> Hoogwerker certificaat</label>
+            <label><input type="checkbox" name="hijsbewijs"> Hijsbewijs</label>
+          </div>
+
+          <label>Hijsbewijs categorie (als van toepassing)
+            <input name="hijsCategorie" type="text" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>PBM bezit en gebruik</legend>
+
+          <div class="checks">
+            <label><input type="checkbox" name="pbmHelm"> veiligheidshelm</label>
+            <label><input type="checkbox" name="pbmGehoor"> gehoorbescherming</label>
+            <label><input type="checkbox" name="pbmSchoenen"> veiligheidsschoenen S3</label>
+            <label><input type="checkbox" name="pbmLaarzen"> laarzen S5</label>
+            <label><input type="checkbox" name="pbmValgordel"> valgordel</label>
+            <label><input type="checkbox" name="pbmBril"> veiligheidsbril</label>
+            <label><input type="checkbox" name="pbmHandschoenen"> handschoenen</label>
+          </div>
+
+          <label class="row">
+            <input type="checkbox" name="verklaringGebruik" required>
+            <span><strong>Hierbij verklaar ik bovenstaande PBM’s te gebruiken waar dit nodig is.</strong></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ondertekening</legend>
+
+          <label>
+            <span class="label">Naar waarheid ingevuld op</span>
+            <input id="datumIngevuldDisplay" type="text" readonly value="" />
+          </label>
+
+          <div class="sigbox">
+            <strong>Paraaf / handtekening (tekenen met vinger)</strong>
+            <div class="muted">Tip: draai je telefoon naar landschap voor meer ruimte.</div>
+            <div style="margin-top:10px;">
+              <canvas id="sig" width="900" height="360" aria-label="Handtekeningveld"></canvas>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn secondary" id="clearSig">Wis handtekening</button>
+            </div>
+            <div class="muted small">Deze handtekening wordt als afbeelding in de PDF gezet. De uitvoerder-velden blijven invulbaar.</div>
+          </div>
+        </fieldset>
+
+        <div class="row" style="justify-content:flex-start; gap:12px;">
+          <button class="btn" type="submit" id="makePdfBtn">Maak PDF</button>
+        </div>
+
+        <div id="msg" class="error"></div>
+      </form>
+    </div>
+
+    <div id="thanksCard" class="card hidden">
+      <h2>Bedankt!</h2>
+
+      <p class="note">
+        <strong>Let op:</strong> deze pdf wordt niet automatisch verstuurt. Download pdf verstuur per mail naar
+        <strong>info@csbouw.nl</strong>.
+      </p>
+
+      <div class="note">
+        <p><strong>iPhone/iPad:</strong> tik op <em>Download PDF</em> → open de PDF → tik op <em>Delen</em> → kies <em>Mail</em> of <em>Outlook</em> → verstuur naar <strong>info@csbouw.nl</strong>.</p>
+        <p><strong>Android:</strong> tik op <em>Download PDF</em> → open de PDF → tik op <em>Delen</em> → kies <em>Gmail</em> of <em>Outlook</em> → verstuur naar <strong>info@csbouw.nl</strong>.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="downloadLink" href="#" download>Download PDF</a>
+        <button class="btn secondary" id="previewPdfBtn" type="button">Preview PDF</button>
+        <button class="btn secondary" id="backToFormBtn" type="button">Terug naar formulier</button>
+        <button class="btn secondary" id="newFormBtn" type="button">Nieuw formulier invullen</button>
+      </div>
+
+      <div class="previewWrap">
+        <h3 style="margin: 12px 0 8px;">Preview</h3>
+        <iframe id="pdfPreview" title="PDF preview"></iframe>
+        <p class="muted">Tip: als de preview niet zichtbaar is, gebruik de knop <strong>Preview PDF</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
